@@ -1,0 +1,113 @@
+{
+  "githubUsername": "RuchiKri8797",
+  "shortName": "RUCHI",
+  "name": "Ruchi Kumari",
+  "role": "AI/ML & Full Stack Developer building practical, human-centred products",
+  "location": "CITY, India",
+  "photo": "../profile-photo.webp",
+  "about": [
+    {
+      "message": "Building an animated, data-driven GitHub profile",
+      "date": "TODAY"
+    },
+    {
+      "message": "Learning temporal graph learning, cybersecurity and applied AI",
+      "date": "THIS WEEK"
+    },
+    {
+      "message": "Developed AI/ML and full-stack projects",
+      "date": "LAST MONTH"
+    },
+    {
+      "message": "Started my development journey",
+      "date": "YEAR"
+    }
+  ],
+  "stack": [
+    "Python",
+    "JavaScript",
+    "Node.js",
+    "React",
+    "Flask",
+    "HTML5",
+    "CSS3",
+    "Git",
+    "GitHub",
+    "TensorFlow",
+    "Scikit-learn",
+    "Pandas",
+    "NumPy",
+    "SQL",
+    "AWS",
+    "Google Cloud"
+  ],
+  "projects": [
+    {
+      "name": "SentinelNet",
+      "url": "https://github.com/RuchiKri8797/SentinelNet-AI-Powered-Network-Intrusion-Detection-System-",
+      "description": "AI-powered network intrusion detection using machine learning and deep learning.",
+      "language": "Python",
+      "tags": [
+        "Cybersecurity",
+        "CNN",
+        "ML"
+      ]
+    },
+    {
+      "name": "Agentic AI",
+      "url": "https://github.com/RuchiKri8797/agentic-ai",
+      "description": "A tool-calling agent application built with Flask and Google Gemini.",
+      "language": "Python",
+      "tags": [
+        "Agents",
+        "Flask",
+        "Gemini"
+      ]
+    },
+    {
+      "name": "Offline AI PDF Assistant",
+      "url": "https://github.com/RuchiKri8797",
+      "description": "Local document Q&A with retrieval-augmented generation and Streamlit.",
+      "language": "Python",
+      "tags": [
+        "RAG",
+        "LangChain",
+        "Ollama"
+      ]
+    },
+    {
+      "name": "Placement Management Portal",
+      "url": "https://github.com/RuchiKri8797",
+      "description": "A web portal to organize placement activities and student information.",
+      "language": "JavaScript",
+      "tags": [
+        "Web App",
+        "Full Stack",
+        "Portal"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "Instagram",
+      "url": "https://instagram.com/ADD_USERNAME",
+      "icon": "instagram"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/RuchiKri8797",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/ruchi-kumari-745a43329/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:ADD_EMAIL@example.com",
+      "icon": "gmail"
+    }
+  ],
+  "accent": "red"
+}

@@ -1,0 +1,10 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const cards=path.join(root,'profile','cards');
+const files=(await fs.readdir(cards)).filter(x=>x.endsWith('-light.svg')).sort();
+const pair=files.map(f=>{const name=f.replace('-light.svg','');return `<section><h2>${name}</h2><div class="themes"><div><small>Light</small><img src="profile/cards/${name}-light.svg"></div><div class="dark"><small>Dark</small><img src="profile/cards/${name}-dark.svg"></div></div></section>`}).join('');
+const html=`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ruchi — profile card preview</title><style>*{box-sizing:border-box}body{margin:0;padding:32px;background:#f5f5f5;color:#241719;font:14px system-ui,sans-serif}.wrap{max-width:1280px;margin:auto}h1{font-size:24px}h2{font-size:16px;text-transform:uppercase;letter-spacing:.08em;margin:28px 0 10px}.themes{display:grid;grid-template-columns:1fr 1fr;gap:16px}.themes>div{background:#fff;padding:10px;border-radius:12px;overflow:hidden}.themes .dark{background:#140a0b;color:#fbf3ec}.themes img{display:block;width:100%;height:auto;margin-top:8px}small{font-weight:700}@media(max-width:700px){.themes{grid-template-columns:1fr}} </style></head><body><main class="wrap"><h1>Ruchi — animated GitHub profile cards</h1><p>Preview at GitHub README width. Each card is shown in light and dark mode.</p>${pair}</main></body></html>`;
+await fs.writeFile(path.join(root,'preview.html'),html);
+console.log('Created preview.html');
