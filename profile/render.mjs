@@ -53,16 +53,53 @@ const square=(x,y,s,fill,i=0,rx=2)=>`<rect class="sq" style="--d:${(i%100)*.018}
 const write=async(name,svg)=>{await fs.writeFile(path.join(cardsDir,name),svg);};
 const name=config.shortName.toUpperCase().slice(0,8);
 const pixelFont={R:['11110','10001','10001','11110','10100','10010','10001'],U:['10001','10001','10001','10001','10001','10001','11111'],C:['01111','10000','10000','10000','10000','10000','01111'],H:['10001','10001','10001','11111','10001','10001','10001'],I:['11111','00100','00100','00100','00100','00100','11111'],A:['01110','10001','10001','11111','10001','10001','10001'],K:['10001','10010','10100','11000','10100','10010','10001'],M:['10001','11011','10101','10101','10001','10001','10001'],N:['10001','11001','10101','10011','10001','10001','10001'],O:['01110','10001','10001','10001','10001','10001','01110'],P:['11110','10001','10001','11110','10000','10000','10000'],S:['01111','10000','10000','01110','00001','00001','11110'],T:['11111','00100','00100','00100','00100','00100','00100'],Y:['10001','10001','01010','00100','00100','00100','00100']};
+const lerpHex=(c0,c1,u)=>{const p=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];const a=p(c0),b=p(c1);return '#'+a.map((v,k)=>Math.round(v+(b[k]-v)*u).toString(16).padStart(2,'0')).join('');};
+const sampleRamp=(v,stops)=>{const t=Math.max(0,Math.min(1,v));for(let i=0;i<stops.length-1;i++){const [t0,c0]=stops[i],[t1,c1]=stops[i+1];if(t>=t0&&t<=t1)return lerpHex(c0,c1,(t-t0)/(t1-t0));}return stops[stops.length-1][1];};
 const header=async(p,mode)=>{
- let photoCells='';
+ const grid=48;
+ const cellBg=mode==='dark'?'#1B0B0C':'#F2E4DF';
+ const stops=mode==='dark'
+  ?[[0,'#1D0A0C'],[0.16,'#450B10'],[0.36,'#8B1016'],[0.58,'#D21920'],[0.76,'#EE3D3F'],[0.90,'#F67A72'],[1,'#FCD2C8']]
+  :[[0,'#46060A'],[0.22,'#8A0C12'],[0.45,'#D11A20'],[0.70,'#EA625A'],[0.88,'#F4A8A0'],[1,'#F8CEC6']];
  const photo=path.resolve(root,config.photo);
- let pixels=[];
- try { if(sharp){const {data:raw,info}=await sharp(photo).resize(40,40,{fit:'cover',position:'attention'}).removeAlpha().raw().toBuffer({resolveWithObject:true}); for(let i=0;i<1600;i++){const l=(raw[i*info.channels]+raw[i*info.channels+1]+raw[i*info.channels+2])/3;pixels.push(l);} } else { const ppm=path.join(here,'data','photo.ppm'); await execFileAsync('convert',[photo,'-resize','40x40^','-gravity','center','-extent','40x40','-colorspace','gray','-depth','8',`ppm:${ppm}`]); const b=await fs.readFile(ppm); const start=b.indexOf(Buffer.from('\n255\n'))+5; for(let i=0;i<1600;i++)pixels.push(b[start+i]??255); } } catch { pixels=Array.from({length:1600},(_,i)=>((i*31)%255)); }
- for(let y=0;y<40;y++)for(let x=0;x<40;x++){const l=pixels[y*40+x];const idx=l>218?0:l>170?1:l>110?2:l>55?3:4;photoCells+=square(54+x*7,72+y*7,5.2,p.shades[idx],y*40+x,1.2);}
- let nameCells='';let cursor=430;
- for(const ch of name){const rows=pixelFont[ch]??pixelFont.R;for(let y=0;y<7;y++)for(let x=0;x<5;x++)if(rows[y][x]==='1')nameCells+=square(cursor+x*19,148+y*19,14,p.shades[3],cursor+x+y*5,3);cursor+=118;}
- const body=`<text x="54" y="49" class="muted" font-size="13">@${esc(config.githubUsername)} / PROFILE README</text>${photoCells}<text x="430" y="105" class="muted" font-size="14">HELLO, I'M</text>${nameCells}<rect class="sweep" x="420" y="135" width="120" height="160" fill="white" opacity=".0"/><text x="430" y="330" class="ink" font-size="19">${esc(config.role)}</text><text x="430" y="365" class="muted" font-size="16">⌖  ${esc(config.location)}</text><text x="54" y="390" class="muted" font-size="11">40 × 40 PIXEL PORTRAIT  ·  BUILT WITH SQUARES</text>`;
- return wrap(1280,420,p,body).replace('width="1280" height="420" viewBox="0 0 1280 420"','width="880" height="420" viewBox="400 0 880 420"');
+ let rgba=[];
+ try {
+  if(sharp){
+   const {data:raw,info}=await sharp(photo).ensureAlpha().resize(grid,grid,{fit:'cover',position:'attention'}).raw().toBuffer({resolveWithObject:true});
+   for(let i=0;i<grid*grid;i++){const l=(raw[i*info.channels]+raw[i*info.channels+1]+raw[i*info.channels+2])/(3*255);const a=raw[i*info.channels+3]/255;rgba.push([l,a]);}
+  } else {
+   const ppm=path.join(here,'data','photo.ppm');
+   await execFileAsync('convert',[photo,'-resize',`${grid}x${grid}^`,'-gravity','center','-extent',`${grid}x${grid}`,'-colorspace','gray','-depth','8',`ppm:${ppm}`]);
+   const b=await fs.readFile(ppm);const start=b.indexOf(Buffer.from('\n255\n'))+5;
+   for(let i=0;i<grid*grid;i++)rgba.push([(b[start+i]??0)/255,1]);
+  }
+ } catch {
+  for(let i=0;i<grid*grid;i++)rgba.push([0.1,0]);
+ }
+ let photoCells='';
+ for(let y=0;y<grid;y++)for(let x=0;x<grid;x++){
+  const [l,a]=rgba[y*grid+x];
+  const px=46+x*7,py=42+y*7;
+  if(a<0.04){
+   photoCells+=`<rect x="${px}" y="${py}" width="5.6" height="5.6" rx="1.2" fill="${cellBg}"/>`;
+  } else {
+   const fg=sampleRamp(l,stops);
+   const col=a>=0.98?fg:lerpHex(cellBg,fg,a);
+   photoCells+=square(px,py,5.6,col,x+y,1.2);
+  }
+ }
+ let nameCells='';let cursor=450;
+ for(const ch of name){
+  const rows=pixelFont[ch]??pixelFont.R;
+  for(let y=0;y<7;y++)for(let x=0;x<5;x++){
+   const rx=cursor+x*24,ry=108+y*24;
+   if(rows[y][x]==='1')nameCells+=square(rx,ry,19.5,p.shades[3],cursor/20+x+y*2,3);
+   else nameCells+=`<rect x="${rx}" y="${ry}" width="19.5" height="19.5" rx="3" fill="${cellBg}"/>`;
+  }
+  cursor+=150;
+ }
+ const body=`${photoCells}${nameCells}<rect class="sweep" x="440" y="96" width="120" height="190" fill="white" opacity=".0"/><text x="450" y="328" class="ink" font-size="18.5">${esc(config.role)}</text><rect x="450" y="352" width="10" height="10" rx="2" fill="${p.shades[3]}"/><text x="470" y="362" class="muted" font-size="15.5">${esc(config.location)}</text>`;
+ return wrap(1280,420,p,body);
 };
 const about=(p)=>{let b=`<text x="40" y="55" class="ink" font-size="25">$ git log --graph --oneline</text>`;b+=`<path class="line" d="M58 85 V310"/>`;config.about.forEach((c,i)=>{const y=112+i*60;b+=square(48,y-15,18,p.shades[3],i,3)+`<text x="82" y="${y}" class="muted" font-size="13">${hash(c.message+c.date)}</text><text x="180" y="${y}" class="ink" font-size="17">${esc(c.message)}${i===0?'  (HEAD -&gt; main)':''}</text><text x="1135" y="${y}" class="muted" font-size="12" text-anchor="end">${esc(c.date)}</text>`;});return wrap(1280,340,p,b);};
 const iconKeys={Python:'siPython',JavaScript:'siJavascript','Node.js':'siNodedotjs',React:'siReact',Flask:'siFlask',HTML5:'siHtml5',CSS3:'siCss3',Git:'siGit',GitHub:'siGithub',TensorFlow:'siTensorflow','Scikit-learn':'siScikitlearn',Pandas:'siPandas',NumPy:'siNumpy',SQL:'siMysql',AWS:'siAmazonaws','Google Cloud':'siGooglecloud'};
