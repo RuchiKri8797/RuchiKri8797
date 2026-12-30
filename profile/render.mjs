@@ -108,31 +108,40 @@ const stack=(p)=>{let b=`<text x=\"40\" y=\"52\" class=\"ink\" font-size=\"25\">
 const stats=(p)=>{const keys=[['COMMITS',data.stats.commits],['PULL REQUESTS',data.stats.pullRequests],['ISSUES',data.stats.issues],['STARS',data.stats.stars],['REPOS',data.stats.repos]];let b=`${sampleTag(480)}<text x="30" y="45" class="ink" font-size="22">$ git stats</text>`;keys.forEach(([label,val],i)=>{const x=35+i*112,h=32+Math.log10(Number(val)+1)*95;b+=`<text x="${x+30}" y="${220-h-15}" class="ink" font-size="16" text-anchor="middle">${Number(val).toLocaleString('en-US')}</text>`;for(let j=0;j<Math.max(1,Math.round(h/14));j++)b+=square(x,220-(j+1)*14,58,p.shades[Math.min(4,1+Math.floor(j/2))],i*20+j,3);b+=`<text x="${x+29}" y="245" class="muted" font-size="10" text-anchor="middle">${label}</text>`;});return wrap(630,270,p,b);};
 const languages=(p)=>{const langs=data.languages.slice(0,5);const total=langs.reduce((n,l)=>n+l.bytes,0)||1;let b=`${sampleTag(480)}<text x="30" y="45" class="ink" font-size="22">$ language mix</text>`;let squares='';const fills=langs.map(l=>({name:l.name,percent:l.bytes/total*100}));let counts=fills.map(f=>Math.round(f.percent));counts[counts.length-1]+=100-counts.reduce((a,c)=>a+c,0);const cells=counts.flatMap((n,i)=>Array(n).fill(i));for(let i=0;i<100;i++){const col=cells[i]??0;squares+=square(34+(i%10)*26,68+Math.floor(i/10)*26,19,p.shades[Math.min(4,1+col)],i,3);}b+=squares;langs.forEach((l,i)=>{b+=square(330,82+i*34,12,p.shades[Math.min(4,1+i)],i,2)+`<text x="352" y="93" class="ink" font-size="13">${esc(l.name)}</text><text x="575" y="93" class="muted" font-size="12" text-anchor="end">${(l.bytes/total*100).toFixed(1)}%</text>`;});return wrap(630,370,p,b);};
 const streak=(p)=>{let b=`<text x="40" y="50" class="ink" font-size="24">$ contributions --year</text>`;const days=data.calendar.slice(-364);days.forEach((d,i)=>{const x=40+(i%52)*20,y=85+Math.floor(i/52)*23;const level=Math.min(4,Math.floor(Math.log2((d.contributionCount??0)+1)));b+=square(x,y,14,p.shades[level],i,2);});const s=data.stats;b+=`<text x="1110" y="130" class="ink" font-size="34" text-anchor="middle">${s.totalContributions}</text><text x="1110" y="155" class="muted" font-size="12" text-anchor="middle">CONTRIBUTIONS</text><text x="1110" y="220" class="ink" font-size="30" text-anchor="middle">${s.currentStreak}</text><text x="1110" y="245" class="muted" font-size="12" text-anchor="middle">CURRENT STREAK</text><text x="1110" y="310" class="ink" font-size="30" text-anchor="middle">${s.longestStreak}</text><text x="1110" y="335" class="muted" font-size="12" text-anchor="middle">LONGEST STREAK</text><text x="40" y="285" class="muted" font-size="12">Longest streak: ${esc(s.longestStreakStart??'—')} → ${esc(s.longestStreakEnd??'—')}</text>`;return wrap(1280,380,p,b);};
-const projectCard=(p,pr,i)=>{let b=`<text x="30" y="48" class="ink" font-size="23">${esc(pr.name)}</text><circle cx="40" cy="83" r="6" fill="${p.shades[3]}"/><text x="58" y="88" class="muted" font-size="13">${esc(pr.language)}</text><text x="30" y="125" class="ink" font-size="14">${esc(pr.description).slice(0,72)}</text>`;pr.tags.slice(0,3).forEach((t,j)=>{const x=30+j*180;b+=`<rect x="${x}" y="160" width="154" height="27" rx="7" fill="${p.shades[0]}"/><text x="${x+77}" y="178" class="muted" font-size="11" text-anchor="middle">${esc(t)}</text>`;});return wrap(630,215,p,b);};
+const portfolioBanner=(p)=>{
+ const url=(config.portfolioUrl??'https://portfolio-3-3521.onrender.com/').replace(/^https?:\/\//,'').replace(/\/$/,'');
+ return wrap(1280,76,p,`<circle cx="44" cy="38" r="11" stroke="${p.shades[3]}" stroke-width="2" fill="none"/><ellipse cx="44" cy="38" rx="5" ry="11" stroke="${p.shades[3]}" stroke-width="1.6" fill="none"/><line x1="33" y1="38" x2="55" y2="38" stroke="${p.shades[3]}" stroke-width="1.6"/><text x="72" y="44" class="ink" font-size="18">$ open ${esc(url)}</text><rect x="990" y="18" width="252" height="40" rx="10" fill="${p.shades[3]}"/><text x="1116" y="44" fill="#FBF3EC" font-size="15" font-weight="700" text-anchor="middle">VISIT PORTFOLIO →</text>`);
+};
+const projectCard=(p,pr,i)=>{let b=`<text x="30" y="48" class="ink" font-size="22">${esc(pr.name)}</text><circle cx="40" cy="83" r="6" fill="${p.shades[3]}"/><text x="58" y="88" class="muted" font-size="13">${esc(pr.language)}</text><text x="30" y="125" class="ink" font-size="14">${esc(String(pr.description??'').slice(0,72))}</text>`;pr.tags.slice(0,3).forEach((t,j)=>{const x=30+j*180;b+=`<rect x="${x}" y="160" width="154" height="27" rx="7" fill="${p.shades[0]}"/><text x="${x+77}" y="178" class="muted" font-size="11" text-anchor="middle">${esc(t)}</text>`;});return wrap(630,215,p,b);};
 const linkCard=(p,l)=>{
  const key=({instagram:'siInstagram',github:'siGithub',linkedin:'siLinkedin',gmail:'siGmail'})[l.icon]??'';
  const icon=simpleIcons?.[key];
- const mark=icon?`<path d=\"${icon.path}\" fill=\"${p.text}\"/>`:`<path d=\"M28 42 L44 26 M28 26 L44 42\" stroke=\"${p.text}\" stroke-width=\"3\" fill=\"none\"/>`;
- return wrap(290,88,p,`<rect x=\"18\" y=\"18\" width=\"52\" height=\"52\" rx=\"8\" fill=\"${p.shades[1]}\"/><svg x=\"18\" y=\"18\" width=\"52\" height=\"52\" viewBox=\"0 0 24 24\">${mark}</svg><text x=\"88\" y=\"52\" class=\"ink\" font-size=\"17\">${esc(l.label)}</text>`);
+ const mark=l.icon==='globe'
+  ? `<circle cx="12" cy="12" r="9" stroke="${p.text}" stroke-width="2" fill="none"/><ellipse cx="12" cy="12" rx="4" ry="9" stroke="${p.text}" stroke-width="1.8" fill="none"/><line x1="3" y1="12" x2="21" y2="12" stroke="${p.text}" stroke-width="1.8"/>`
+  : icon?`<path d="${icon.path}" fill="${p.text}"/>`:`<path d="M5 12h14M13 6l6 6-6 6" stroke="${p.text}" stroke-width="2.2" fill="none"/>`;
+ return wrap(290,88,p,`<rect x="18" y="18" width="52" height="52" rx="10" fill="${p.shades[1]}"/><svg x="30" y="30" width="28" height="28" viewBox="0 0 24 24">${mark}</svg><text x="88" y="51" class="ink" font-size="17">${esc(l.label)}</text>`);
 };
 const footer=(p)=>{let b=`<text x="40" y="56" class="ink" font-size="18">$ git push origin main</text>`;for(let i=0;i<40;i++)b+=square(40+i*29,82,20,p.shades[Math.min(4,Math.floor(i/9))],i,3);b+=`<text x="40" y="137" class="muted" font-size="16">Everything up-to-date</text>`;return wrap(1280,170,p,b);};
 for(const [mode,p] of Object.entries(palettes)){
- await write(`header-v2-${mode}.svg`,await header(p,mode)); await write(`about-${mode}.svg`,about(p)); await write(`stack-${mode}.svg`,stack(p)); await write(`stats-${mode}.svg`,stats(p)); await write(`languages-${mode}.svg`,languages(p)); await write(`streak-${mode}.svg`,streak(p));
- await write(`projects-heading-${mode}.svg`,wrap(1280,90,p,`<text x="40" y="57" class="ink" font-size="26">$ ls ./featured-projects</text>`));
- for(let i=0;i<4;i++) await write(`project-${i+1}-${mode}.svg`,projectCard(p,config.projects[i],i));
- for(let i=0;i<4;i++) await write(`link-${i+1}-${mode}.svg`,linkCard(p,config.links[i]));
+ await write(`header-v2-${mode}.svg`,await header(p,mode));
+ await write(`portfolio-banner-${mode}.svg`,portfolioBanner(p));
+ await write(`about-${mode}.svg`,about(p)); await write(`stack-${mode}.svg`,stack(p)); await write(`stats-${mode}.svg`,stats(p)); await write(`languages-${mode}.svg`,languages(p)); await write(`streak-${mode}.svg`,streak(p));
+ await write(`projects-heading-${mode}.svg`,wrap(1280,90,p,`<text x="40" y="57" class="ink" font-size="26">$ ls ./featured-projects (${config.projects.length})</text>`));
+ for(let i=0;i<config.projects.length;i++) await write(`project-v2-${i+1}-${mode}.svg`,projectCard(p,config.projects[i],i));
+ for(let i=0;i<config.links.length;i++) await write(`link-v2-${i+1}-${mode}.svg`,linkCard(p,config.links[i]));
  await write(`footer-${mode}.svg`,footer(p));
 }
 const picture=(name,alt,width,link=null)=>{const el=`<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg"><img src="profile/cards/${name}-light.svg" width="${width}" alt="${esc(alt)}" /></picture>`;return link?`<a href="${esc(link)}">${el}</a>`:el;};
 let md=`<!-- Generated by profile/render.mjs. Edit only profile/config.json. -->\n\n`;
 md+=picture('header-v2','Pixel-art profile header for Ruchi', '100%')+'\n\n';
+md+=picture('portfolio-banner','Visit Ruchi Kumari live portfolio website','100%',config.portfolioUrl??'https://portfolio-3-3521.onrender.com/')+'\n\n';
 md+=picture('about','Git-style about and commit timeline','100%')+'\n\n';
 md+=picture('stack','Technology stack square tiles','100%')+'\n\n';
 md+=`<p align="center">\n${picture('stats','GitHub activity statistics','49%')} ${picture('languages','Programming language distribution','49%')}\n</p>\n\n`;
 md+=picture('streak','Yearly contribution graph and streak statistics','100%')+'\n\n';
 md+=picture('projects-heading','Featured projects heading','100%')+'\n\n';
-md+=`<p align="center">\n`+config.projects.map((pr,i)=>picture(`project-${i+1}`,`${pr.name}: ${pr.description}`,'49%',pr.url)).join(' ')+'\n</p>\n\n';
-md+=`<p align="center">\n`+config.links.map((l,i)=>picture(`link-${i+1}`,`${l.label} profile link`,'23%',l.url)).join(' ')+'\n</p>\n\n';
+md+=`<p align="center">\n`+config.projects.map((pr,i)=>picture(`project-v2-${i+1}`,`${pr.name}: ${pr.description}`,'49%',pr.url)).join(' ')+'\n</p>\n\n';
+md+=`<p align="center">\n`+config.links.map((l,i)=>picture(`link-v2-${i+1}`,`${l.label} profile link`,'23%',l.url)).join(' ')+'\n</p>\n\n';
 md+=picture('footer','Git push status footer','100%')+'\n';
 await fs.writeFile(path.join(root,'README.md'),md);
 console.log(`Rendered ${Object.keys(palettes).length} themes of SVG cards and README.md${isSample?' (sample data labelled on data cards)':''}.`);

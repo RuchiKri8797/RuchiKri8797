@@ -41,57 +41,146 @@
     "AWS",
     "Google Cloud"
   ],
+  "portfolioUrl": "https://portfolio-3-3521.onrender.com/",
   "projects": [
     {
-      "name": "SentinelNet",
-      "url": "https://github.com/RuchiKri8797/SentinelNet-AI-Powered-Network-Intrusion-Detection-System-",
-      "description": "AI-powered network intrusion detection using machine learning and deep learning.",
-      "language": "Python",
+      "name": "Temporal Graph Threats",
+      "url": "https://github.com/RuchiKri8797/Robust-Temporal-Graph-Cyber-Threat-Detection",
+      "description": "Detect unknown cyber threats with Temporal GNNs & XAI.",
+      "language": "Jupyter Notebook",
       "tags": [
+        "GNN",
         "Cybersecurity",
-        "CNN",
-        "ML"
+        "XAI"
       ]
     },
     {
-      "name": "Agentic AI",
-      "url": "https://github.com/RuchiKri8797/agentic-ai",
-      "description": "A tool-calling agent application built with Flask and Google Gemini.",
+      "name": "SentinelNet",
+      "url": "https://github.com/RuchiKri8797/sentinet",
+      "description": "AI network intrusion detection with Random Forest & Flask API.",
+      "language": "Python",
+      "tags": [
+        "ML",
+        "Flask",
+        "Security"
+      ]
+    },
+    {
+      "name": "Autonomous Research AI",
+      "url": "https://github.com/RuchiKri8797/autonomus-research",
+      "description": "Multi-agent scientific research assistant for arXiv & SciFact.",
       "language": "Python",
       "tags": [
         "Agents",
-        "Flask",
-        "Gemini"
-      ]
-    },
-    {
-      "name": "Offline AI PDF Assistant",
-      "url": "https://github.com/RuchiKri8797",
-      "description": "Local document Q&A with retrieval-augmented generation and Streamlit.",
-      "language": "Python",
-      "tags": [
         "RAG",
-        "LangChain",
-        "Ollama"
+        "NLP"
       ]
     },
     {
-      "name": "Placement Management Portal",
-      "url": "https://github.com/RuchiKri8797",
-      "description": "A web portal to organize placement activities and student information.",
+      "name": "Offline PDF AI Bot",
+      "url": "https://github.com/RuchiKri8797/langchain-offline-pdf-bot",
+      "description": "Ask questions from PDFs with LangChain, LangGraph & Next.js.",
+      "language": "TypeScript",
+      "tags": [
+        "LangGraph",
+        "RAG",
+        "Next.js"
+      ]
+    },
+    {
+      "name": "AI Resume Analyzer",
+      "url": "https://github.com/RuchiKri8797/ai-resume-analyzer",
+      "description": "Resume vs JD match score & tips using Node.js & Claude AI.",
       "language": "JavaScript",
       "tags": [
-        "Web App",
+        "Claude AI",
+        "Node.js",
+        "Express"
+      ]
+    },
+    {
+      "name": "E-Governance Chatbot",
+      "url": "https://github.com/RuchiKri8797/E-governance-chatbot-main",
+      "description": "AI chatbot for govt schemes using React, Node.js & MongoDB.",
+      "language": "JavaScript",
+      "tags": [
+        "React",
+        "MongoDB",
+        "AI"
+      ]
+    },
+    {
+      "name": "Referral Fraud Pipeline",
+      "url": "https://github.com/RuchiKri8797/data-extraction",
+      "description": "Modular pandas pipeline to ingest, clean & audit fraud data.",
+      "language": "Python",
+      "tags": [
+        "Data Eng",
+        "Pandas",
+        "Fraud"
+      ]
+    },
+    {
+      "name": "UrbanNest Store",
+      "url": "https://github.com/RuchiKri8797/UrbanNest-Lifestyle-Store",
+      "description": "Full-stack store with AI chatbot, N8N forms & shopping cart.",
+      "language": "JavaScript",
+      "tags": [
         "Full Stack",
-        "Portal"
+        "N8N",
+        "Chatbot"
+      ]
+    },
+    {
+      "name": "Event RSVP System",
+      "url": "https://github.com/RuchiKri8797/event-rsvp-system",
+      "description": "Online event invitations & RSVP app with auth & email alerts.",
+      "language": "PHP",
+      "tags": [
+        "PHP",
+        "MySQL",
+        "Web App"
+      ]
+    },
+    {
+      "name": "The Global Pulse",
+      "url": "https://github.com/RuchiKri8797/The-Global-Pulse",
+      "description": "Digital media & news reading platform in HTML, CSS & JS.",
+      "language": "HTML",
+      "tags": [
+        "Frontend",
+        "UI",
+        "Media"
+      ]
+    },
+    {
+      "name": "Gesture Media Player",
+      "url": "https://github.com/RuchiKri8797/gesture-media-player",
+      "description": "Control media playback with hand gestures via computer vision.",
+      "language": "Python",
+      "tags": [
+        "OpenCV",
+        "CV",
+        "Python"
+      ]
+    },
+    {
+      "name": "Voice ChatBot GUI",
+      "url": "https://github.com/RuchiKri8797/chatbot-python",
+      "description": "Interactive desktop chatbot with Tkinter GUI & voice output.",
+      "language": "Python",
+      "tags": [
+        "Tkinter",
+        "TTS",
+        "Python"
       ]
     }
   ],
   "links": [
     {
-      "label": "Instagram",
-      "url": "https://instagram.com/ADD_USERNAME",
-      "icon": "instagram"
+      "label": "Portfolio",
+      "url": "https://portfolio-3-3521.onrender.com/",
+      "icon": "globe"
     },
     {
       "label": "GitHub",
@@ -105,7 +194,7 @@
     },
     {
       "label": "Email",
-      "url": "mailto:ADD_EMAIL@example.com",
+      "url": "mailto:ruchisinghandi8797@gmail.com",
       "icon": "gmail"
     }
   ],
